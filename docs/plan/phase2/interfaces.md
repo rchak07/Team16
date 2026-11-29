@@ -133,11 +133,10 @@ An instruction that was predicted taken but is not a taken jump or branch (a tab
 - A store takes effect at the clock edge that ends a cycle with `MemBusy = 0`.
 - No `MemRead` and no `MemWrite` → never busy.
 - `funct3` behaves exactly as in `data_mem`, so the cache and the reference give identical results.
-- Aligned accesses only: `lw`/`sw` addresses are multiples of 4, `lh`/`lhu`/`sh` multiples of 2. Misaligned accesses are not supported.
 
 **`main_mem`** (C): the slow memory behind the cache. Parameter `LATENCY` (cycles per request). Loads `data.hex` at `0x10000`, as `data_mem` does today. The pipeline never sees it: only `data_cache` talks to it, for a **load miss** (fetch one 16-byte line) and for **every store** (write-through).
 
-Port names are taken from `data_cache.sv` on the `cache` branch. Confirmed by C + D (28 Nov). Directions are from `main_mem`'s side; `data_cache` has the same ports with the directions reversed.
+Port names are taken from `data_cache.sv` on the `cache` branch. **Draft: to be confirmed by C + D.** Directions are from `main_mem`'s side; `data_cache` has the same ports with the directions reversed.
 
 | Port | Dir | Width | Notes |
 |---|---|---|---|
@@ -152,7 +151,7 @@ Port names are taken from `data_cache.sv` on the `cache` branch. Confirmed by C 
 | `WriteFunct3` | in | 3 | `000` sb · `001` sh · `010` sw, same as `data_mem`, so only the stored bytes change |
 | `WriteDone` | out | 1 | the store is in memory. High for one cycle |
 
-**Handshake (agreed by C + D)**
+**Handshake (proposals, agree with D)**
 
 - **M1** `ReadReq` and `WriteReq` stay high until their `Done`, and `ReadAddr`/`WriteAddr`/`WriteData`/`WriteFunct3` stay steady meanwhile. `main_mem` counts from the first cycle it sees the request, and does not restart the count while the request stays high.
 - **M2** `Done` comes `LATENCY` cycles after that first cycle, from a register. `LATENCY = 0` behaves as 1 (`Done` the next cycle), so there is no combinational path from `Req` to `Done`.
