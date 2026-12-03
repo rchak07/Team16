@@ -20,7 +20,7 @@ Each block **looks like `main_mem` to the block above it and like the cache to t
 | 2 | prefetcher (`refill_controller.sv`) | C | L1 | write buffer |
 | 3 | write buffer | B | prefetcher | core port |
 | 4 | arbiter | C | two core ports | L2 |
-| 5 | L2 (`data_cache.sv`, bigger) | D | arbiter | `main_mem` |
+| 5 | L2 (`l2_cache.sv`) | D | arbiter | `main_mem` |
 | 6 | `main_mem` | C | L2 | none |
 
 **New rule M4 (Lock, B + C).** A core raises `Lock` on its port before the read of an `amoadd.w` and lowers it after that instruction's `WriteDone`. While `Lock` is high the arbiter does not grant the other core. `Lock` is ignored by every block except the arbiter; blocks between the core and the arbiter pass it through unchanged.
@@ -166,7 +166,7 @@ The testbench reads these wires inside `core` (as `top-benchmark_tb.cpp` does to
 | `PrefetchHit` | new | C | misses served from the stream buffer |
 | `WbufFull` | new | B | cycles stalled on a full buffer |
 | `ICacheMiss` | new | D | instruction misses |
-| `L2Hit` | new | D | L2 hits |
+| `L2Hit` | new | D | L2 hits (in `top`, not `core`: both cores share the L2) |
 
 ## 12. Naming additions
 
@@ -176,4 +176,4 @@ The testbench reads these wires inside `core` (as `top-benchmark_tb.cpp` does to
 | Arbiter ports | the section 1 name plus the core number | `ReadReq0`, `WriteDone1`, `Lock0` |
 | Switches | upper case, `_EN` for on / off | `PREFETCH_EN`, `N_CORES` |
 
-**New files:** `core.sv`, `arbiter.sv`, `mul_div.sv`, `rmw_unit.sv`, `write_buffer.sv`, `instr_cache.sv` (or a second `data_cache` instance; D decides). Tests follow the Phase 2 rule: `<module>_tb.cpp`, whole-CPU tests `top-<name>_tb.cpp`.
+**New files:** `core.sv`, `arbiter.sv`, `mul_div.sv`, `rmw_unit.sv`, `write_buffer.sv`, `instr_cache.sv` (or a second `data_cache` instance; D decides), `l2_cache.sv`. Tests follow the Phase 2 rule: `<module>_tb.cpp`, whole-CPU tests `top-<name>_tb.cpp`.
