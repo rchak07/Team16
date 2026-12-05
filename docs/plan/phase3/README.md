@@ -137,12 +137,12 @@ Cut in this order and keep the rest:
 
 ## Evidence we will show
 
-The benchmark harness (D) gives **cycles until `a0` first holds its final value**, plus loads, misses and stores. Each row adds one feature to the row above it.
+The benchmark harness (D) gives **cycles until `a0` first holds its final value**, plus loads, misses, stores and mispredicts. Each row adds one feature to the row above it.
 
 | Configuration | `1_addi_bne` | `5_pdf` gaussian | `5_pdf` triangle | misses / mispredicts |
 |---|---|---|---|---|
 | Phase 2: pipeline, slow memory, cache | 1278 | 288041 | 731265 | |
-| + branch predictor (PR #46) | | | | |
+| + branch predictor (PR #46) | 772 | 256309 | 651451 | 0 / 2, 981 / 14, 2479 / 14 |
 | + write buffer | | | | |
 | + prefetcher | | | | |
 | + L2 (`LATENCY` 12) | | | | |
