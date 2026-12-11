@@ -4,7 +4,14 @@ Each member declares below how they used AI tools in this project and where.
 
 ### A · Ahsan Chaudhary
 
-<br><br><br>
+| Area | How AI was used |
+| --- | --- |
+| Planning and pull requests | I traced instructions through the RTL to understand my Package A tasks. I used ChatGPT and Codex to check the team’s interface plans and review comments against the code. For pull requests, I used Codex to summarise my changes and the tests that had run. |
+| Instruction decode and pipeline control | I worked with Codex to implement forwarding and branch recovery and to fix a stalled-operand bug. Codex drafted the initial arithmetic decoder and immediate-value changes and ran the first checks. |
+| Instruction extensions | I worked with Codex on both the implementation and integration of RV32M arithmetic and the memory logic shared by `amoadd.w` and `binc`. |
+| Tests and benchmarks | I used Codex to help check the caches and verify all 256 histogram bins. It helped draft C++ and assembly tests, wrote two tests for the stalled-operand bug, and prepared and ran the RV32M benchmarks. |
+| Dashboard | I used an independent counter probe to check the dashboard counts. Codex helped me write and check the probe. I made the final edits on GitHub with its guidance, and Ilyas ran the Vbuddy demo. |
+| Documentation | I used Codex to track my contributions and find the commits that supported them. It drafted my README section, personal statement and reflection, RTL authorship entries and this declaration. I reviewed and corrected those drafts. |
 
 ### B · Raunak Chakraborty
 

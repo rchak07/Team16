@@ -4,7 +4,18 @@ Who wrote each module or file in this folder, by team member.
 
 ### A · Ahsan Chaudhary
 
-<br><br><br>
+| File | Contribution |
+| --- | --- |
+| [`control_unit.sv`](control_unit.sv) | Extended Owais’s decoder for RV32I, pipeline control, RV32M, `amoadd.w` and `binc` (early arithmetic decode drafted by Codex) |
+| [`sign_ext.sv`](sign_ext.sv) | Extended Owais’s immediate generator with U- and J-type formats (extensions drafted by Codex) |
+| [`hazard_unit.sv`](hazard_unit.sv) | Original author. Operand forwarding, pipeline stalls and flushes (instruction-cache handling added by Ilyas) |
+| [`redirect_unit.sv`](redirect_unit.sv) | Sole author. Redirect to the branch target or `PC+4` after a direction or target misprediction |
+| [`held_operands.sv`](held_operands.sv) | Sole author. Saved both forwarded operands on the first stalled cycle for reuse when execution resumes |
+| [`mul_div.sv`](mul_div.sv) | Sole author. Shared multiplier and 32-step restoring divider for all eight RV32M operations |
+| [`rmw_unit.sv`](rmw_unit.sv) | Sole author. Read-modify-write sequencing for `binc` byte increments and `amoadd.w` word additions |
+| [`id_ex.sv`](id_ex.sv), [`ex_mem.sv`](ex_mem.sv) | Added RV32M, `amoadd.w` and `binc` controls to Raunak’s registers, plus the EX/MEM flush during division |
+| [`core.sv`](core.sv) | Wired in held operands, RV32M and `binc` with Codex. Passed atomic operands to MEM (dual-core routing by Raunak) |
+| [`top.sv`](top.sv) | Widened immediate-select and ALU-control signals and passed `M_EN` and `BINC_EN` to the core |
 
 ### B · Raunak Chakraborty
 
