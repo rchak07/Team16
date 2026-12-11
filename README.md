@@ -121,8 +121,10 @@ He owned `top.sv` and `core.sv` and reviewed every pull request that touched the
 
 | Feature | Benchmark | Baseline cycles | With feature | Cycle reduction |
 | --- | --- | ---: | ---: | ---: |
-| Write buffer | Gaussian | [baseline] | [with buffer] | 29% |
-| Write buffer and prefetcher | Gaussian | [baseline] | [with both] | 31% |
+| Write buffer | Gaussian | 256,300 | 181,840 | 29.05% |
+| Write buffer | Triangle | 651,442 | 461,283 | 29.19% |
+| Write buffer and prefetcher | Gaussian | 256,300 | 176,206 | 31.25% |
+| Write buffer and prefetcher | Triangle | 651,442 | 446,660 | 31.44% |
 
 The write buffer acknowledges a store early and drains it in the background, so the CPU no longer waits for memory on every store. Loads and `amoadd.w` wait for it to empty, so only stores speed up, which suits Gaussian, where stores caused most of the remaining slowdown. Run `./demo.sh WBUF_EN` from `repo/tb` to rerun the comparison.
 
